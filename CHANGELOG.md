@@ -4,11 +4,16 @@ Toutes les évolutions notables de ce plugin sont documentées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions : [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
+### Corrigé
+- CHANGELOG 0.6.0 : chemins de `docs/` alignés sur le plugin livré (US-023).
+- README : le hook git refuse dans quatre cas (et non trois), `#v0.1.0` est présenté comme exemple
+  de format de tag, les hooks et les contrôles sont décrits comme dans `hooks/hooks.json` (US-024).
+- `plugin.json` : le mot-clé `equipe` n'apparaît plus qu'une fois (US-024).
 
 ## [0.6.0] - 2026-11-18
 ### Ajouté
 - **Mode équipe** : plusieurs personnes sur le même dépôt, chacune avec sa session et son COO.
-  Activé par `docs/equipe.md` (membres, décideur, limite de stories en cours, branche principale).
+  Activé par `docs/direction/equipe.md` (membres, décideur, limite de stories en cours, branche principale).
 - Skill `travail-en-equipe` : propriétaires des fichiers, statut durable et statut vivant,
   réservation, resynchronisation, livraison, décisions à plusieurs, vue d'équipe.
 - Commandes `/devteam:equipe` (initialiser, ajouter, migrer), `/devteam:prendre` (réservation
@@ -24,11 +29,15 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions : [S
   à la racine de `docs/`. Les rapports de revue passent de `reviews/` à `qualite/revues/`.
 - Commande `/devteam:organiser` : range un projet existant (déplacements par `git mv`, une
   story par fichier, journaux en ajout seul, liens mis à jour, contrôle de complétude).
-- Une story par fichier (`docs/stories/US-xxx.md`) ; `docs/backlog.md` devient l'index du PO.
+- Une story par fichier (`docs/produit/stories/US-xxx.md`) ; `docs/produit/backlog.md` devient l'index du PO.
   Les anciens projets restent lisibles ; `/devteam:equipe migrer` les convertit.
+- Déplacement des chemins par département, par rapport aux versions antérieures : `docs/equipe.md`
+  devient `docs/direction/equipe.md`, `docs/stories/` devient `docs/produit/stories/`, `docs/backlog.md`
+  devient `docs/produit/backlog.md` et `docs/rapports-coo/` devient `docs/direction/rapports-coo/`.
+  Les sections 0.3.0 et 0.5.0 gardent les anciens chemins, car elles décrivent l'état de l'époque.
 - Journal des décisions et suivi des tickets en ajout seul, fusionnés sans conflit
   (`merge=union`), identifiants de décision uniques `D-AAAAMMJJ-HHMM-<initiales>`.
-- Rapports du COO rangés par auteur (`docs/rapports-coo/<auteur>/`).
+- Rapports du COO rangés par auteur (`docs/direction/rapports-coo/<auteur>/`).
 - `story` et `sprint` gèrent la réservation et la livraison en mode équipe ; le COO identifie
   son interlocuteur et fait proposer les décisions au décideur.
 - La synchronisation des tickets ne fait jamais reculer un statut vivant ni ne change la

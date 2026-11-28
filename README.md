@@ -281,7 +281,7 @@ Utilisez l'URL complète du dépôt :
 /plugin install devteam@devteam-marketplace
 ```
 En SSH : `/plugin marketplace add git@gitlab.com:<groupe>/<projet>.git`.
-Pour une version figée : ajoutez `#v0.1.0` (tag) à la source.
+Pour une version figée : ajoutez `#<tag>` à la source. Exemple de format de tag : `#v0.1.0` (ce n'est pas la version courante, voir `.claude-plugin/plugin.json`).
 
 > `devteam-marketplace` est le nom déclaré dans `.claude-plugin/marketplace.json`. Ce dépôt
 > sert à la fois de marketplace et de plugin (`"source": "./"`).
@@ -500,12 +500,12 @@ La sortie doit suivre le format Bloquant / À améliorer / Suggestion.
 
 ## Les hooks
 
-`hooks/hooks.json` déclare deux hooks, actifs dès que le plugin est activé.
+`hooks/hooks.json` déclare deux hooks, actifs dès que le plugin est activé : un contrôle git (`PreToolUse` sur Bash) et un contrôle qualité (`PostToolUse` sur Edit, Write et MultiEdit, pour le style et le formatage).
 
 ### Conventions git (avant chaque commande Bash)
 
 Un hook `PreToolUse` sur `Bash` lance [`hooks/controle-git.sh`](hooks/controle-git.sh). Il
-**refuse** la commande, qui n'est donc pas exécutée, et renvoie le motif à Claude dans trois cas :
+**refuse** la commande, qui n'est donc pas exécutée, et renvoie le motif à Claude dans quatre cas :
 - un commit contient une ligne d'attribution (`Co-Authored-By`, « Generated with ») ou une mention de Claude ;
 - le résumé d'un commit commence par un préfixe de type (`feat:`, `fix(auth):`, `docs:` …) ;
 - une branche créée est préfixée par un type (`feat/`, `feature/`, `fix/`, `docs/` …) ;
