@@ -4,19 +4,40 @@ Toutes les évolutions notables de ce plugin sont documentées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions : [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
+
+## [0.7.0] - 2026-11-28
 ### Ajouté
-- Agent `comptable` et commande `/devteam:tokens` : rapport des tokens consommés par agent, par session
-  et au total, par catégorie (`input_tokens`, `output_tokens`, `cache_creation_input_tokens`,
-  `cache_read_input_tokens`), dans `docs/gestion-projet/tokens.md` (modèle `templates/tokens.md`).
-  Tokens seulement, aucun coût. Le calcul est fait par `scripts/rapport-tokens.sh` (bash et `jq`,
-  désactivable par `DEVTEAM_TOKENS=0`) à partir des journaux locaux de Claude Code. En mode équipe,
-  le rapport est ajouté au `.gitignore` par `/devteam:equipe` (US-028, ADR-0011).
+- Agent `comptable` et commande `/devteam:tokens` : rapport du nombre de tokens consommés par agent,
+  par session et au total, par catégorie (`input_tokens`, `output_tokens`,
+  `cache_creation_input_tokens`, `cache_read_input_tokens`). Le rapport ne donne aucun coût.
+- Script `scripts/rapport-tokens.sh` (bash et `jq`) : lit les journaux locaux de Claude Code et écrit
+  `docs/gestion-projet/tokens.md`, d'après le modèle `templates/tokens.md`. Désactivable par
+  `DEVTEAM_TOKENS=0`.
+- Tests du script dans `tests/rapport-tokens/`, lancés par `bash tests/rapport-tokens/lancer.sh`.
+- Prérequis `jq`, pour le rapport de tokens seulement. Sans `jq`, la commande indique comment
+  l'installer et n'écrit aucun rapport.
+- En mode équipe, `/devteam:equipe` ajoute le rapport de tokens au `.gitignore`.
 
 ### Corrigé
-- CHANGELOG 0.6.0 : chemins de `docs/` alignés sur le plugin livré (US-023).
+- CHANGELOG 0.6.0 : chemins de `docs/` alignés sur le plugin livré.
 - README : le hook git refuse dans quatre cas (et non trois), `#v0.1.0` est présenté comme exemple
-  de format de tag, les hooks et les contrôles sont décrits comme dans `hooks/hooks.json` (US-024).
-- `plugin.json` : le mot-clé `equipe` n'apparaît plus qu'une fois (US-024).
+  de format de tag, les hooks et les contrôles sont décrits comme dans `hooks/hooks.json`.
+- `plugin.json` : le mot-clé `equipe` n'apparaît plus qu'une fois.
+
+### Sécurité
+- Rapport de tokens : le fichier provisoire est créé de façon exclusive dans le dossier cible, puis
+  renommé. Un lien symbolique préexistant n'est jamais suivi, et un `tokens.md` en lien symbolique
+  est remplacé sans toucher à sa cible.
+- Le script refuse d'écrire si `docs` ou `docs/gestion-projet` mène hors du projet.
+- `/devteam:tokens` refuse un chemin de projet ou de script contenant `'`, `$`, un accent grave,
+  `"` ou `\`. L'agent `comptable` n'a que l'outil `Read` et ne lance aucune commande.
+- Les libellés du rapport (type d'agent, session, nom du projet) passent par une liste blanche.
+  Un libellé hostile devient `non attribué`, `session illisible` ou un titre assaini. Aucune
+  commande n'est exécutée à partir de ces libellés.
+- Le rapport ne contient que des nombres de tokens. Il ne copie jamais le contenu des conversations.
+  Les identifiants de session sont raccourcis à 8 caractères.
+- Le rapport est local et n'est pas versionné. Le script contrôle qu'il est ignoré par git et
+  propose de l'ajouter au `.gitignore`, sans l'écrire sans votre accord.
 
 ## [0.6.0] - 2026-11-18
 ### Ajouté

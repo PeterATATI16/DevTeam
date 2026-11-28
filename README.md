@@ -5,7 +5,7 @@ Chaque rôle d'une vraie équipe devient un **subagent spécialisé**. Des **com
 orchestrent le cycle de vie d'un projet : cadrage, conception, sprints, revue, tests,
 déploiement, documentation et suivi.
 
-> Version 0.6.0, auteur : Peter ATATI
+> Version 0.7.0, auteur : Peter ATATI
 
 ---
 
@@ -70,7 +70,7 @@ fichiers** dans le dépôt du projet.
 | 12 | `redacteur-technique` | README, `docs/documentation/api.md`, CHANGELOG | haiku | lecture/écriture docs |
 | 13 | `chef-de-projet` | Avancement, risques → `docs/gestion-projet/suivi.md` | haiku | lecture + écriture du suivi |
 | 14 | `gestionnaire-tickets` | Stories publiées en tickets GitHub ou GitLab, déplacées sur le tableau selon leur statut, fermées une fois terminées | sonnet | `gh` ou `glab` (votre connexion) + `docs/gestion-projet/tickets.md` |
-| 15 | `comptable` | Tokens consommés par agent, par session et au total (`input_tokens`, `output_tokens`, `cache_creation_input_tokens`, `cache_read_input_tokens`), sans coût → `docs/gestion-projet/tokens.md` | haiku | `Bash` (lance `scripts/rapport-tokens.sh`) + lecture du rapport |
+| 15 | `comptable` | Tokens consommés par agent, par session et au total (`input_tokens`, `output_tokens`, `cache_creation_input_tokens`, `cache_read_input_tokens`), sans coût → `docs/gestion-projet/tokens.md` | haiku | `Read` (la commande `/devteam:tokens` lance `scripts/rapport-tokens.sh`) + lecture du rapport |
 | | `coo` | **Agent principal** : interlocuteur du CEO, délègue, contrôle, arbitre, rapports et journal des décisions | modèle de la session | Agent + lecture, écriture de `docs/direction/rapports-coo/` et `docs/direction/decisions-ceo.md` |
 
 ### Les commandes

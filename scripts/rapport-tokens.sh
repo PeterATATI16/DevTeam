@@ -181,7 +181,9 @@ def chaine: select(type == "string" and . != "");
 JQ_AGREGER='
 def somme: if length == 0 then [0, 0, 0, 0] else (map(.c) | transpose | map(add)) end;
 def propre: if type == "string" then (split("|") | join(" ") | split("\n") | join(" ") | split("\r") | join(" ")) else "" end;
-def etiquette: (propre) as $e | if ($e | split(" ") | join("")) == "" then $nonattr else $e end;
+# Liste blanche (SEC-04) : un type d agent ou un nom de session hors motif n est jamais recopié.
+def etiquette: if type == "string" and test("^[A-Za-z0-9][A-Za-z0-9:_.-]{0,63}$") then . else $nonattr end;
+def session: if type == "string" and test("^[A-Za-z0-9_-]{1,64}$") then .[0:8] else "session illisible" end;
 def date: if . == null then "inconnu" else (.[0:10] + " " + .[11:16]) end;
 def ligne: "| " + (map(propre) | join(" | ")) + " |";
 def cat4: map(tostring);
@@ -210,7 +212,7 @@ def tableau($entetes; $lignes):
 | ($recs | group_by(.ses) | map(. as $g
     | ($g | somme) as $s
     | ([$g[].ts | select(. != "")]) as $ts
-    | {s: $g[0].ses, deb: ($ts | min), fin: ($ts | max), c: $s, tot: ($s | add)})
+    | {s: ($g[0].ses | session), deb: ($ts | min), fin: ($ts | max), c: $s, tot: ($s | add)})
   | sort_by([.deb, .s])) as $sessions
 | ($recs | somme) as $total
 | ($total | add) as $grand
@@ -233,11 +235,12 @@ def tableau($entetes; $lignes):
    else "Période couverte : du \($debut | date) UTC au \($fin | date) UTC (\($nses) session\(if $nses > 1 then "s" else "" end))." end) as $periode
 | ($total | cat4) as $t4
 | {md: ([
-    "# Rapport de tokens : \($projet | propre)",
+    "# Rapport de tokens : \($projet | gsub("[^A-Za-z0-9 ._-]"; "-") | .[0:64])",
     "",
     "> Comptable (script rapport-tokens.sh) · Date : \($date) · Version : plugin \($version) · Statut : Généré",
     "",
     $periode,
+    "Rapport local, à ne pas versionner (heures de session). Identifiants de session raccourcis à 8 caractères.",
     "Rapport réécrit en entier à chaque exécution. Tokens uniquement, sans estimation de coût.",
     "",
     "## Tokens par agent",
@@ -316,14 +319,26 @@ fi
 jq -r '.md' "$tmp/agregat.json" >"$tmp/rapport.md" 2>/dev/null || sortie 1 "TOKENS: ERREUR calcul impossible"
 
 # --- Écriture unique : le contenu est complet avant d'ouvrir le fichier --------------
-cible="$projet_logique/$NOM_RAPPORT"
-dossier_cible="$(dirname "$cible")"
-mkdir -p "$dossier_cible" 2>/dev/null || sortie 1 "TOKENS: ERREUR création de docs/gestion-projet impossible" "Le rapport existant n'est pas modifié."
+# Un niveau à la fois, sans mkdir -p : chaque niveau est contrôlé (liens résolus) avant de
+# créer le suivant, donc rien n'est créé hors du projet (SEC-02, RG-RT-02).
+for niveau in docs docs/gestion-projet; do
+  chemin="$projet_logique/$niveau"
+  [ -d "$chemin" ] || mkdir "$chemin" 2>/dev/null \
+    || sortie 1 "TOKENS: ERREUR création de docs/gestion-projet impossible" "Le rapport existant n'est pas modifié."
+  reel="$(cd "$chemin" 2>/dev/null && pwd -P)"
+  case "$reel" in
+    "$projet_physique"/*) ;;
+    *) sortie 1 "TOKENS: ERREUR docs/gestion-projet sort du projet" "Le rapport existant n'est pas modifié." ;;
+  esac
+done
+cible="$reel/tokens.md"
 if [ -d "$cible" ]; then
   sortie 1 "TOKENS: ERREUR $NOM_RAPPORT est un dossier" "Le rapport existant n'est pas modifié."
 fi
-provisoire="$dossier_cible/.tokens.md.$$"
-if ! { cat "$tmp/rapport.md" >"$provisoire" && mv -f "$provisoire" "$cible"; } 2>/dev/null; then
+# Fichier provisoire créé de façon exclusive (jamais à travers un lien symbolique, SEC-01)
+provisoire="$(mktemp "$reel/.tokens.md.XXXXXX" 2>/dev/null)" \
+  || sortie 1 "TOKENS: ERREUR écriture de $NOM_RAPPORT impossible" "Le rapport existant n'est pas modifié."
+if ! { cat "$tmp/rapport.md" >"$provisoire" && chmod "$(printf '%o' $((0666 & ~0$(umask))))" "$provisoire" && mv -f "$provisoire" "$cible"; } 2>/dev/null; then
   sortie 1 "TOKENS: ERREUR écriture de $NOM_RAPPORT impossible" "Le rapport existant n'est pas modifié."
 fi
 
