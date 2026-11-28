@@ -31,6 +31,7 @@ ou `/devteam:coo` dans la session en cours. Aucune autre commande n'est nécessa
 | Rédacteur technique | `devteam:redacteur-technique` | README, `docs/documentation/api.md`, CHANGELOG |
 | Chef de projet | `devteam:chef-de-projet` | `docs/gestion-projet/suivi.md` |
 | Gestionnaire des tickets | `devteam:gestionnaire-tickets` | tickets GitHub ou GitLab, `docs/gestion-projet/tickets.md` |
+| Comptable | `devteam:comptable` | `docs/gestion-projet/tokens.md` (script `scripts/rapport-tokens.sh`, `jq` requis) |
 
 ## Les commandes
 | Commande | Rôle |
@@ -45,6 +46,7 @@ ou `/devteam:coo` dans la session en cours. Aucune autre commande n'est nécessa
 | `/devteam:deploy [env]` | DevOps, confirmation avant toute action irréversible |
 | `/devteam:doc [périmètre]` | Documentation |
 | `/devteam:statut` | Point d'avancement |
+| `/devteam:tokens` | Tokens consommés par agent, par session et au total |
 | `/devteam:coo [instruction]` | Mode CEO : la session devient le COO |
 | `/devteam:equipe [initialiser\|ajouter\|migrer]` | Mode équipe : plusieurs personnes sur le dépôt |
 | `/devteam:prendre [US-xxx]` | Réserver une story (mode équipe) |

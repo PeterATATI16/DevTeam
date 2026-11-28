@@ -4,6 +4,14 @@ Toutes les évolutions notables de ce plugin sont documentées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions : [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
+### Ajouté
+- Agent `comptable` et commande `/devteam:tokens` : rapport des tokens consommés par agent, par session
+  et au total, par catégorie (`input_tokens`, `output_tokens`, `cache_creation_input_tokens`,
+  `cache_read_input_tokens`), dans `docs/gestion-projet/tokens.md` (modèle `templates/tokens.md`).
+  Tokens seulement, aucun coût. Le calcul est fait par `scripts/rapport-tokens.sh` (bash et `jq`,
+  désactivable par `DEVTEAM_TOKENS=0`) à partir des journaux locaux de Claude Code. En mode équipe,
+  le rapport est ajouté au `.gitignore` par `/devteam:equipe` (US-028, ADR-0011).
+
 ### Corrigé
 - CHANGELOG 0.6.0 : chemins de `docs/` alignés sur le plugin livré (US-023).
 - README : le hook git refuse dans quatre cas (et non trois), `#v0.1.0` est présenté comme exemple

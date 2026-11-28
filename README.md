@@ -70,6 +70,7 @@ fichiers** dans le dépôt du projet.
 | 12 | `redacteur-technique` | README, `docs/documentation/api.md`, CHANGELOG | haiku | lecture/écriture docs |
 | 13 | `chef-de-projet` | Avancement, risques → `docs/gestion-projet/suivi.md` | haiku | lecture + écriture du suivi |
 | 14 | `gestionnaire-tickets` | Stories publiées en tickets GitHub ou GitLab, déplacées sur le tableau selon leur statut, fermées une fois terminées | sonnet | `gh` ou `glab` (votre connexion) + `docs/gestion-projet/tickets.md` |
+| 15 | `comptable` | Tokens consommés par agent, par session et au total (`input_tokens`, `output_tokens`, `cache_creation_input_tokens`, `cache_read_input_tokens`), sans coût → `docs/gestion-projet/tokens.md` | haiku | `Bash` (lance `scripts/rapport-tokens.sh`) + lecture du rapport |
 | | `coo` | **Agent principal** : interlocuteur du CEO, délègue, contrôle, arbitre, rapports et journal des décisions | modèle de la session | Agent + lecture, écriture de `docs/direction/rapports-coo/` et `docs/direction/decisions-ceo.md` |
 
 ### Les commandes
@@ -91,6 +92,7 @@ fichiers** dans le dépôt du projet.
 | `/devteam:deploy [env]` | DevOps, avec confirmation action par action avant tout geste irréversible |
 | `/devteam:doc [périmètre]` | Rédacteur technique |
 | `/devteam:statut` | Chef de projet |
+| `/devteam:tokens` | Comptable : tokens par agent, par session et au total, sans coût (`jq` requis) |
 | `/devteam:coo [instruction]` | La session endosse le rôle de COO (mode CEO) |
 | `/devteam:aide [commande]` | Aide intégrée |
 
@@ -183,7 +185,7 @@ Vous jouez le **CEO**. Vous ne parlez qu'au **COO** (directeur des opérations),
 naturel, sans connaître aucune commande. Le COO est la **session principale** de Claude Code,
 et non un subagent, puisqu'un subagent ne peut pas en lancer d'autres. Il reformule
 votre demande, pose au plus 3 questions de cadrage et propose un plan. Ensuite, il délègue
-aux 14 agents dans le bon ordre et contrôle leurs livrables. Il ne vous interrompt que pour
+aux 15 agents dans le bon ordre et contrôle leurs livrables. Il ne vous interrompt que pour
 une décision.
 
 ### Activer le COO
@@ -267,6 +269,7 @@ une, le COO l'exécute normalement.
 ### Prérequis
 - Claude Code récent, avec la gestion des plugins (`/plugin`).
 - `git`, et `bash` pour le hook. Sous Windows, Git Bash suffit (Claude Code l'utilise déjà).
+- `jq`, pour le rapport de tokens (`/devteam:tokens`) seulement. Sans lui, la commande indique comment l'installer et n'écrit rien : `brew install jq` (macOS), `sudo apt install jq` (Debian, Ubuntu), `winget install jqlang.jq` (Windows).
 
 ### Depuis GitHub
 ```
@@ -614,10 +617,11 @@ Les agents sont appelés sous la forme `devteam:<name>`.
 ├── .claude-plugin/
 │   ├── plugin.json          # manifeste du plugin
 │   └── marketplace.json     # marketplace pointant vers ce dépôt
-├── agents/                  # 14 subagents + le COO (agent principal)
-├── commands/                # 17 commandes /devteam:*
+├── agents/                  # 15 subagents + le COO (agent principal)
+├── commands/                # 18 commandes /devteam:*
 ├── skills/                  # 11 skills (SKILL.md, et references/ si besoin)
 ├── hooks/                   # hooks.json, controle-git.sh, lint-si-present.sh
+├── scripts/                 # rapport-tokens.sh (appelé par /devteam:tokens, jq requis)
 ├── templates/               # modèles de la mémoire partagée
 ├── README.md
 └── CHANGELOG.md

@@ -68,7 +68,7 @@ part le plan de classement `docs/README.md` (modèle `templates/docs-README.md`)
 | Département | Contenu |
 |---|---|
 | `docs/direction/` | `decisions-ceo.md`, `equipe.md`, `rapports-coo/<auteur>/` |
-| `docs/gestion-projet/` | `suivi.md`, `etat-equipe.md`, `tickets.md`, `tickets/` |
+| `docs/gestion-projet/` | `suivi.md`, `etat-equipe.md`, `tokens.md`, `tickets.md`, `tickets/` |
 | `docs/produit/` | `specs.md`, `backlog.md`, `stories/` |
 | `docs/architecture/` | `architecture.md`, `adr/` |
 | `docs/design/` | `maquettes/` |

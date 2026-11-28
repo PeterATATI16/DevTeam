@@ -52,6 +52,7 @@ docs/      mémoire partagée de l'équipe devteam
 | docs/qualite/revues/ | Rapports de revue | tech-lead-reviewer |
 | docs/qualite/qa/ | Rapports de test | qa-testeur |
 | docs/gestion-projet/suivi.md | Avancement, risques (non versionné en mode équipe) | chef-de-projet |
+| docs/gestion-projet/tokens.md | Tokens par agent, par session et cumul (non versionné en mode équipe) | comptable |
 | docs/securite/ | Audits de sécurité | expert-cybersecurite |
 | docs/direction/rapports-coo/ | Comptes rendus au CEO | coo |
 | docs/direction/decisions-ceo.md | Journal des décisions du CEO | coo |

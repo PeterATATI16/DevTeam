@@ -25,8 +25,8 @@ Modèles : `${CLAUDE_PLUGIN_ROOT}/templates/equipe.md`, `story.md`, `backlog.md`
 4. Crée `docs/direction/equipe.md` (modèle), `.gitattributes` (contenu du modèle `gitattributes`, ajouté
    à un fichier existant sans doublon) et `CODEOWNERS` à la racine (modèle, identifiants
    remplacés).
-5. Ajoute `docs/gestion-projet/suivi.md`, `docs/gestion-projet/etat-equipe.md` et `docs/qualite/revues/*-mr.md` au `.gitignore` (le suivi devient une vue
-   calculée à la demande).
+5. Ajoute `docs/gestion-projet/suivi.md`, `docs/gestion-projet/etat-equipe.md`, `docs/gestion-projet/tokens.md` et `docs/qualite/revues/*-mr.md` au `.gitignore` (le suivi devient une vue
+   calculée à la demande, le rapport de tokens est propre au poste de chacun).
 6. Si l'ancienne organisation est détectée (fichiers à la racine de `docs/`, ou détail des
    stories dans le backlog), applique **`/devteam:organiser`** sur la même branche.
 7. Committe (`Activation du mode équipe`), puis ✋ demande l'accord pour pousser la branche et

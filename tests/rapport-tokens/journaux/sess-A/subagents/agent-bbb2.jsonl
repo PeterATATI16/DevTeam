@@ -1,0 +1,1 @@
+{"type":"assistant","timestamp":"2026-01-01T10:06:00.000Z","isSidechain":true,"agentId":"bbb2","message":{"id":"msg_s3","usage":{"input_tokens":7,"output_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":3}}}

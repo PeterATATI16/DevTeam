@@ -13,6 +13,7 @@ docs/
 ├── gestion-projet/        avancement et tickets
 │   ├── suivi.md           point d'avancement (chef de projet)
 │   ├── etat-equipe.md     vue d'équipe calculée (non versionnée)
+│   ├── tokens.md          rapport de tokens par agent et cumul (comptable, non versionné en mode équipe)
 │   ├── tickets.md         plateforme et correspondance story / ticket (ajout seul)
 │   └── tickets/           corps des tickets
 ├── produit/               ce qu'on construit
@@ -37,7 +38,7 @@ docs/
 | Département | Propriétaires | Lecteurs principaux |
 |---|---|---|
 | `direction/` | COO, décideur | toute l'équipe |
-| `gestion-projet/` | chef de projet, gestionnaire des tickets | toute l'équipe |
+| `gestion-projet/` | chef de projet, comptable, gestionnaire des tickets | toute l'équipe |
 | `produit/` | business analyst, product owner | architecte, designer, développeurs, QA |
 | `architecture/` | architecte | développeurs, DevOps, sécurité |
 | `design/` | designer UX/UI | développeurs frontend et mobile |

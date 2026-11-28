@@ -1,0 +1,2 @@
+{"type":"assistant","timestamp":"2026-01-01T10:08:00.000Z","isSidechain":true,"agentId":"ddd4","message":{"id":"msg_s5","usage":{"input_tokens":1,"output_tokens":1,"cache_creation_input_tokens":1,"cache_read_input_tokens":1}}}
+{"type":"assistant","timestamp":"2026-01-01T10:08:30.000Z","isSidechain":true,"agentId":"ddd4","message":{"id":"msg_s6","usage":{"input_tokens":"abc","output_tokens":9}}}
