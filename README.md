@@ -5,7 +5,7 @@ Chaque rôle d'une vraie équipe devient un **subagent spécialisé**. Des **com
 orchestrent le cycle de vie d'un projet : cadrage, conception, sprints, revue, tests,
 déploiement, documentation et suivi.
 
-> Version 0.6.0, auteur : Peter ATATI
+> Version 0.7.0, auteur : Peter ATATI
 
 ---
 
@@ -70,6 +70,7 @@ fichiers** dans le dépôt du projet.
 | 12 | `redacteur-technique` | README, `docs/documentation/api.md`, CHANGELOG | haiku | lecture/écriture docs |
 | 13 | `chef-de-projet` | Avancement, risques → `docs/gestion-projet/suivi.md` | haiku | lecture + écriture du suivi |
 | 14 | `gestionnaire-tickets` | Stories publiées en tickets GitHub ou GitLab, déplacées sur le tableau selon leur statut, fermées une fois terminées | sonnet | `gh` ou `glab` (votre connexion) + `docs/gestion-projet/tickets.md` |
+| 15 | `comptable` | Tokens consommés par agent, par session et au total (`input_tokens`, `output_tokens`, `cache_creation_input_tokens`, `cache_read_input_tokens`), sans coût → `docs/gestion-projet/tokens.md` | haiku | `Read` (la commande `/devteam:tokens` lance `scripts/rapport-tokens.sh`) + lecture du rapport |
 | | `coo` | **Agent principal** : interlocuteur du CEO, délègue, contrôle, arbitre, rapports et journal des décisions | modèle de la session | Agent + lecture, écriture de `docs/direction/rapports-coo/` et `docs/direction/decisions-ceo.md` |
 
 ### Les commandes
@@ -91,6 +92,7 @@ fichiers** dans le dépôt du projet.
 | `/devteam:deploy [env]` | DevOps, avec confirmation action par action avant tout geste irréversible |
 | `/devteam:doc [périmètre]` | Rédacteur technique |
 | `/devteam:statut` | Chef de projet |
+| `/devteam:tokens` | Comptable : tokens par agent, par session et au total, sans coût (`jq` requis) |
 | `/devteam:coo [instruction]` | La session endosse le rôle de COO (mode CEO) |
 | `/devteam:aide [commande]` | Aide intégrée |
 
@@ -183,7 +185,7 @@ Vous jouez le **CEO**. Vous ne parlez qu'au **COO** (directeur des opérations),
 naturel, sans connaître aucune commande. Le COO est la **session principale** de Claude Code,
 et non un subagent, puisqu'un subagent ne peut pas en lancer d'autres. Il reformule
 votre demande, pose au plus 3 questions de cadrage et propose un plan. Ensuite, il délègue
-aux 14 agents dans le bon ordre et contrôle leurs livrables. Il ne vous interrompt que pour
+aux 15 agents dans le bon ordre et contrôle leurs livrables. Il ne vous interrompt que pour
 une décision.
 
 ### Activer le COO
@@ -267,6 +269,7 @@ une, le COO l'exécute normalement.
 ### Prérequis
 - Claude Code récent, avec la gestion des plugins (`/plugin`).
 - `git`, et `bash` pour le hook. Sous Windows, Git Bash suffit (Claude Code l'utilise déjà).
+- `jq`, pour le rapport de tokens (`/devteam:tokens`) seulement. Sans lui, la commande indique comment l'installer et n'écrit rien : `brew install jq` (macOS), `sudo apt install jq` (Debian, Ubuntu), `winget install jqlang.jq` (Windows).
 
 ### Depuis GitHub
 ```
@@ -281,7 +284,7 @@ Utilisez l'URL complète du dépôt :
 /plugin install devteam@devteam-marketplace
 ```
 En SSH : `/plugin marketplace add git@gitlab.com:<groupe>/<projet>.git`.
-Pour une version figée : ajoutez `#v0.1.0` (tag) à la source.
+Pour une version figée : ajoutez `#<tag>` à la source. Exemple de format de tag : `#v0.1.0` (ce n'est pas la version courante, voir `.claude-plugin/plugin.json`).
 
 > `devteam-marketplace` est le nom déclaré dans `.claude-plugin/marketplace.json`. Ce dépôt
 > sert à la fois de marketplace et de plugin (`"source": "./"`).
@@ -500,12 +503,12 @@ La sortie doit suivre le format Bloquant / À améliorer / Suggestion.
 
 ## Les hooks
 
-`hooks/hooks.json` déclare deux hooks, actifs dès que le plugin est activé.
+`hooks/hooks.json` déclare deux hooks, actifs dès que le plugin est activé : un contrôle git (`PreToolUse` sur Bash) et un contrôle qualité (`PostToolUse` sur Edit, Write et MultiEdit, pour le style et le formatage).
 
 ### Conventions git (avant chaque commande Bash)
 
 Un hook `PreToolUse` sur `Bash` lance [`hooks/controle-git.sh`](hooks/controle-git.sh). Il
-**refuse** la commande, qui n'est donc pas exécutée, et renvoie le motif à Claude dans trois cas :
+**refuse** la commande, qui n'est donc pas exécutée, et renvoie le motif à Claude dans quatre cas :
 - un commit contient une ligne d'attribution (`Co-Authored-By`, « Generated with ») ou une mention de Claude ;
 - le résumé d'un commit commence par un préfixe de type (`feat:`, `fix(auth):`, `docs:` …) ;
 - une branche créée est préfixée par un type (`feat/`, `feature/`, `fix/`, `docs/` …) ;
@@ -614,10 +617,11 @@ Les agents sont appelés sous la forme `devteam:<name>`.
 ├── .claude-plugin/
 │   ├── plugin.json          # manifeste du plugin
 │   └── marketplace.json     # marketplace pointant vers ce dépôt
-├── agents/                  # 14 subagents + le COO (agent principal)
-├── commands/                # 17 commandes /devteam:*
+├── agents/                  # 15 subagents + le COO (agent principal)
+├── commands/                # 18 commandes /devteam:*
 ├── skills/                  # 11 skills (SKILL.md, et references/ si besoin)
 ├── hooks/                   # hooks.json, controle-git.sh, lint-si-present.sh
+├── scripts/                 # rapport-tokens.sh (appelé par /devteam:tokens, jq requis)
 ├── templates/               # modèles de la mémoire partagée
 ├── README.md
 └── CHANGELOG.md
